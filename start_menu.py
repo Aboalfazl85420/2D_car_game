@@ -7,9 +7,10 @@ from save import SaveScore
 
 class StartMenu:
     def __init__(self):
+        self.HEIGHT = pygame.display.Info().current_h
         self.saved_score = SaveScore()
         self.road_surface = pygame.image.load("images/road.png").convert_alpha()
-        self.road_surface = pygame.transform.scale(self.road_surface, (400, 800))
+        self.road_surface = pygame.transform.scale(self.road_surface, (400, self.HEIGHT))
         self.text_font = pygame.font.Font(None, 40)
         self.score_font = pygame.font.Font(None, 40)
         self.text_surface = self.text_font.render(F"Press Space to Start", False, "Green")

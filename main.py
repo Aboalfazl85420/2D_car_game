@@ -12,13 +12,17 @@ from sys import exit
 
 pygame.init()
 
+device_info = pygame.display.Info()
+
+HEIGHT = device_info.current_h
+
 player_car = PlayerCar()
 
-screen = pygame.display.set_mode((400, 800))
+screen = pygame.display.set_mode((400, HEIGHT))
 clock = pygame.time.Clock()
 
 road_surface = pygame.image.load("images/road.png").convert_alpha()
-road_surface = pygame.transform.scale(road_surface, (400, 800))
+road_surface = pygame.transform.scale(road_surface, (400, HEIGHT))
 
 road_height = road_surface.get_height()
 road_scroll_y = 0

@@ -8,6 +8,7 @@ from save import SaveScore
 
 class PlayerCar:
     def __init__(self):
+        self.HEIGHT = pygame.display.Info().current_h
         self.saved_score = SaveScore()
         self.player_score = 0
         self.player_car_speed = 5
@@ -58,6 +59,6 @@ class PlayerCar:
     def is_it_out_of_road(self):
         if self.player_car_rect.x <= 30 or self.player_car_rect.x >= 370 - 50:
             return True
-        if self.player_car_rect.y <= 0 or self.player_car_rect.y >= 800 - 100:
+        if self.player_car_rect.y <= 0 or self.player_car_rect.y >= self.HEIGHT - 100:
             return True
         return False

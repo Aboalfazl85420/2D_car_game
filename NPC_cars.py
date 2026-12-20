@@ -8,8 +8,8 @@ import random
 
 class NpcCars:
     def __init__(self):
+        self.HEIGHT = pygame.display.Info().current_h
         self.npc_car_speed = 5
-
         self.all_car_types = [
             "Ambulance.png",
             "Blue_nisan.png",
@@ -45,4 +45,4 @@ class NpcCars:
         self.npc_car_rect.y += self.npc_car_speed
 
     def is_out_of_screen(self):
-        return self.npc_car_rect.y > 800
+        return self.npc_car_rect.y > self.HEIGHT
